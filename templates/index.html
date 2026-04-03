@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Fraud Detection Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 4rem 1rem;
+            background: radial-gradient(circle at top center, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0 0 3rem 3rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-primary);
+            border-radius: 9999px;
+            font-size: 0.825rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .section-title {
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title .line {
+            flex-grow: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Simulator */
+        .simulator-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            margin-bottom: 3.5rem;
+            border: 2px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 850px) {
+            .simulator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .sim-input-box {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .sim-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: #000;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .feature-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .feature-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.4rem;
+            border-radius: 0.5rem;
+            font-size: 0.65rem;
+            text-align: center;
+        }
+
+        .feature-tag label {
+            display: block;
+            color: var(--text-secondary);
+        }
+
+        .feature-tag span {
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .sim-result {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            min-height: 300px;
+        }
+
+        .result-badge {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-status {
+            font-size: 2.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+        }
+
+        /* Models */
+        .models-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .model-card {
+            background: var(--card-bg);
+            border-radius: 2rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .model-header {
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .model-metrics {
+            padding: 1.5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .metric-name {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .metric-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-primary);
+        }
+
+        .model-visual {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .img-container {
+            width: 100%;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .img-container img {
+            width: 100%;
+            display: block;
+        }
+
+        .full-visual {
+            background: var(--card-bg);
+            border-radius: 2rem;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 0;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <span class="badge">Advanced Fraud Analytics</span>
+        <h1>{{ data.dataset_name }}</h1>
+        <p>A sophisticated multi-model ensemble system for real-time financial protection.</p>
+
+        <div
+            style="margin-top: 2rem; display: inline-flex; background: rgba(255,255,255,0.05); padding: 5px; border-radius: 1rem; border: 1px solid rgba(255,255,255,0.1);">
+            <a href="/?dataset=creditcard"
+                class="btn {% if current_dataset == 'creditcard' %}btn-primary{% else %}btn-secondary{% endif %}"
+                style="text-decoration: none; border-radius: 0.75rem; margin-right: 5px;">Credit Card Fraud</a>
+            <a href="/?dataset=paysim"
+                class="btn {% if current_dataset == 'paysim' %}btn-primary{% else %}btn-secondary{% endif %}"
+                style="text-decoration: none; border-radius: 0.75rem;">PaySim Mobile</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Dataset Size</div>
+                <div class="stat-value">{{ "{:,}".format(data.general.total_samples) }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Model Precision</div>
+                <div class="stat-value" style="color: var(--accent-primary);">{{
+                    "%.1f"|format(data.models.xgboost.metrics.Precision * 100) }}%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Fraud Detection Recall</div>
+                <div class="stat-value" style="color: var(--success);">{{
+                    "%.1f"|format(data.models.xgboost.metrics.Recall * 100) }}%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Test Population</div>
+                <div class="stat-value">{{ "{:,}".format(data.general.test_samples) }}</div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Real-time Simulation</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="simulator-card">
+            <div class="simulator-grid">
+                <div class="sim-input-box">
+                    <h3>Transaction Inspector</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.875rem;">Select a data sample to test the AI's
+                        response time and accuracy.</p>
+
+                    <div class="sim-actions">
+                        <button class="btn btn-secondary" onclick="loadSample('normal')">Sample Normal</button>
+                        <button class="btn btn-secondary" onclick="loadSample('fraud')">Sample Fraud</button>
+                        <button class="btn btn-primary" id="detectBtn" onclick="runDetection()">Analyze Data</button>
+                    </div>
+
+                    <div class="feature-preview" id="featurePreview">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="sim-result" id="simResult">
+                    <div class="result-badge">🛡️</div>
+                    <div class="result-status">Awaiting Input</div>
+                    <p style="color: var(--text-secondary);">System is primed and ready for transaction analysis.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Advanced Ensemble Pipeline</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="models-container">
+            {% for id, model in data.models.items() %}
+            <div class="model-card">
+                <div class="model-header">
+                    <h3 style="font-size: 1.25rem;">{{ model.name }}</h3>
+                </div>
+                <div class="model-metrics">
+                    <div class="metric-item"><span class="metric-name">Accuracy</span><span class="metric-value">{{
+                            "%.4f"|format(model.metrics.Accuracy) }}</span></div>
+                    <div class="metric-item"><span class="metric-name">Precision</span><span class="metric-value">{{
+                            "%.4f"|format(model.metrics.Precision) }}</span></div>
+                    <div class="metric-item"><span class="metric-name">Recall</span><span class="metric-value"
+                            style="color: var(--accent-secondary);">{{ "%.4f"|format(model.metrics.Recall) }}</span>
+                    </div>
+                    <div class="metric-item"><span class="metric-name">F1 Score</span><span class="metric-value">{{
+                            "%.4f"|format(model.metrics['F1 Score']) }}</span></div>
+                </div>
+                <div class="model-visual">
+                    <div class="img-container">
+                        <img src="/outputs/{{ model.confusion_matrix }}" alt="Confusion Matrix">
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="section-title">
+            <h2>In-depth Analytics</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="full-visual">
+            <h3>Feature Importance Ranking</h3>
+            <div class="img-container" style="margin-top: 1.5rem;">
+                <img src="/outputs/{{ data.models.random_forest.feature_importance }}" alt="Feature Importance">
+            </div>
+        </div>
+
+        <div class="full-visual">
+            <h3>Ensemble Benchmarking</h3>
+            <div class="img-container" style="margin-top: 1.5rem;">
+                <img src="/outputs/{{ data.general.model_comparison }}" alt="Comparison">
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Financial Fraud Detection System. AI-Powered Enterprise Security.</p>
+    </footer>
+
+    <script>
+        const samples = {{ data.samples | tojson }};
+        const featureNames = {{ data.feature_names | tojson }};
+        const currentDatasetStr = "{{ current_dataset }}";
+        let currentFeatures = null;
+
+        function loadSample(type) {
+            currentFeatures = samples[type];
+            const container = document.getElementById('featurePreview');
+            container.innerHTML = '';
+
+            currentFeatures.forEach((val, i) => {
+                const tag = document.createElement('div');
+                tag.className = 'feature-tag';
+                tag.innerHTML = `<label>${featureNames[i] || 'V' + i}</label><span>${val.toFixed(2)}</span>`;
+                container.appendChild(tag);
+            });
+
+            document.getElementById('simResult').innerHTML = `
+                <div class="result-badge">⏳</div>
+                <div class="result-status">Data Loaded</div>
+                <p style="color: var(--text-secondary);">Click 'Analyze Data' to run ML inference.</p>
+            `;
+        }
+
+        async function runDetection() {
+            if (!currentFeatures) {
+                alert("Please load a sample first!");
+                return;
+            }
+
+            const btn = document.getElementById('detectBtn');
+            btn.disabled = true;
+            btn.innerText = 'Analyzing...';
+
+            try {
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ features: currentFeatures, model: 'xgboost', dataset: currentDatasetStr })
+                });
+
+                const result = await response.json();
+                const isFraud = result.prediction === 1;
+
+                const resultCard = document.getElementById('simResult');
+                resultCard.innerHTML = `
+                    <div class="result-badge">${isFraud ? '🚨' : '✅'}</div>
+                    <div class="result-status" style="color: ${isFraud ? 'var(--danger)' : 'var(--success)'}">${isFraud ? 'FRAUD DETECTED' : 'NORMAL ACTIVITY'}</div>
+                    <p style="color: var(--text-secondary);">Model Confidence: ${(result.confidence * 100).toFixed(1)}%</p>
+                    <div class="confidence-bar"><div class="confidence-fill" style="width: ${result.confidence * 100}%; background: ${isFraud ? 'var(--danger)' : 'var(--success)'}"></div></div>
+                `;
+
+            } catch (err) {
+                console.error(err);
+                alert("Detection failed. Check server logs.");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Analyze Data';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,83 @@
+{
+    "dataset_name": "PaySim Mobile Transactions",
+    "models": {
+        "logistic_regression": {
+            "name": "Logistic Regression",
+            "metrics": {
+                "Accuracy": 0.9515191764901212,
+                "Precision": 0.6642398286937902,
+                "Recall": 0.9440048691418138,
+                "F1 Score": 0.779788838612368
+            },
+            "confusion_matrix": "paysim_confusion_matrix_logistic_regression.png"
+        },
+        "random_forest": {
+            "name": "Random Forest",
+            "metrics": {
+                "Accuracy": 0.9947423764458465,
+                "Precision": 0.9515752625437572,
+                "Recall": 0.992696287279367,
+                "F1 Score": 0.9717009234435507
+            },
+            "confusion_matrix": "paysim_confusion_matrix_random_forest.png",
+            "feature_importance": "paysim_feature_importance.png"
+        },
+        "xgboost": {
+            "name": "XGBoost",
+            "metrics": {
+                "Accuracy": 0.9938568819525153,
+                "Precision": 0.9402298850574713,
+                "Recall": 0.995739500912964,
+                "F1 Score": 0.967188885604493
+            },
+            "confusion_matrix": "paysim_confusion_matrix_xgboost.png"
+        }
+    },
+    "general": {
+        "class_distribution": "paysim_class_distribution.png",
+        "model_comparison": "paysim_model_comparison.png",
+        "total_samples": 6362620,
+        "test_samples": 18069,
+        "fraud_count": 8213
+    },
+    "samples": {
+        "normal": [
+            0.29547865666565615,
+            -0.2839876879334435,
+            -0.3066606734916542,
+            -0.2783260758700314,
+            -0.30545937073739376,
+            -0.3246806847043052,
+            -0.7583611885336455,
+            -0.0768191578981502,
+            1.4943752463005529,
+            -0.37157192383176596
+        ],
+        "normal_label": 0,
+        "fraud": [
+            1.1632093503820011,
+            1.1801714455563577,
+            0.22074138240644378,
+            -0.2783260758700314,
+            -0.30545937073739376,
+            -0.3246806847043052,
+            -0.7583611885336455,
+            -0.0768191578981502,
+            -0.6691759666627115,
+            2.691269000326201
+        ],
+        "fraud_label": 1
+    },
+    "feature_names": [
+        "Time",
+        "Amount",
+        "oldbalanceOrg",
+        "newbalanceOrig",
+        "oldbalanceDest",
+        "newbalanceDest",
+        "type_CASH_OUT",
+        "type_DEBIT",
+        "type_PAYMENT",
+        "type_TRANSFER"
+    ]
+}
